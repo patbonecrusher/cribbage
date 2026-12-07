@@ -1,0 +1,66 @@
+# The iPhone app. The Xcode project is generated: run ./generate.sh (needs xcodegen).
+name: Cribbage
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Local.xcconfig
+  Release: Local.xcconfig
+packages:
+  Cribbage:
+    path: ..
+targets:
+  Cribbage:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Assets.xcassets
+    dependencies:
+      - package: Cribbage
+        product: CribbageCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.patlaplante.Cribbage
+        PRODUCT_NAME: Cribbage
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        # iPhone only until the iPad layouts have been gone over. An iPad runs it as an iPhone app meanwhile.
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        # Lets Xcode find every string in the code, to check Localizable.xcstrings against.
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+  CribbageUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Cribbage
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.patlaplante.Cribbage.UITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Cribbage
+        SWIFT_VERSION: "5.0"
+schemes:
+  Cribbage:
+    build:
+      targets:
+        Cribbage: all
+        CribbageUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CribbageUITests
+    archive:
+      config: Release
