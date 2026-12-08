@@ -103,6 +103,10 @@ class ASC:
             try:
                 errs = r.json().get("errors", [])
                 msg = "; ".join(f"{e.get('title')}: {e.get('detail')}" for e in errs)
+                # What is missing is listed under each error, not in its title.
+                for e in errs:
+                    for a in (e.get("meta") or {}).get("associatedErrors", {}).values():
+                        msg += "".join(f"\n  - {x.get('title')}: {x.get('detail')}" for x in a)
             except ValueError:
                 msg = r.text
             raise RuntimeError(f"{method} {path} → {r.status_code}: {msg}")
