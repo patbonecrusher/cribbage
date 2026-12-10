@@ -1,6 +1,6 @@
 # Cribbage
 
-A native iPhone cribbage game (*Muggins Cribbage* on the App Store): play matches against a computer opponent with five levels, on a card table and
+A native iPhone cribbage game ([*Muggins Cribbage* on the App Store](https://apps.apple.com/app/id6843870486)): play matches against a computer opponent with five levels, on a card table and
 pegboard that work in portrait and landscape. Built the same way as its sibling, Backgammon.
 
 No ads, no in-app purchases, no account, no tracking and no network access.
