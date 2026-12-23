@@ -19,6 +19,24 @@ final class PlayTests: XCTestCase {
         XCTAssertEqual(XCTWaiter().wait(for: [found], timeout: 5), .completed, "\(element.label) is not \(value)", file: file, line: line)
     }
 
+    override func tearDown() {
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    /// Turned sideways the table sits beside the scores, and everything can still be reached.
+    func testPlaysSideways() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let discard = app.buttons["discard"]
+        XCTAssertTrue(discard.waitForExistence(timeout: 10))
+        app.buttons["Jack of diamonds"].tap()
+        app.buttons["King of spades"].tap()
+        XCTAssertTrue(discard.isHittable)
+        discard.tap()
+        XCTAssertTrue(app.buttons["Hint"].isHittable)
+        XCTAssertTrue(app.buttons["Menu"].isHittable)
+        XCTAssertEqual(hand.count, 4)
+    }
+
     func testDiscardPlayAndShow() {
         let discard = app.buttons["discard"]
         XCTAssertTrue(discard.waitForExistence(timeout: 10))

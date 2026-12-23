@@ -21,7 +21,6 @@ struct HomeScreen: View {
             // Side by side whenever the space is wider than tall and wide enough for both; otherwise stacked.
             let landscape = proxy.size.width > proxy.size.height && proxy.size.width >= 560
             ZStack {
-                LinearGradient(colors: settings.theme.backdrop, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                 VStack(spacing: landscape ? 10 : 22) {
                     title(size: landscape ? 38 : 46)
                     let layout = landscape ? AnyLayout(HStackLayout(alignment: .center, spacing: 32)) : AnyLayout(VStackLayout(spacing: 22))
@@ -37,7 +36,9 @@ struct HomeScreen: View {
                 }
                 .padding(landscape ? 12 : 24)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .scaledForBigScreens()
         .preferredColorScheme(.dark)
         .tint(settings.theme.accent)
         .sheet(item: $sheet) { sheet in

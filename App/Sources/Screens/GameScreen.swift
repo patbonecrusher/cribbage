@@ -27,7 +27,6 @@ struct GameScreen: View {
     var body: some View {
         GeometryReader { proxy in
             ZStack {
-                LinearGradient(colors: settings.theme.backdrop, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                 if let halves = proxy.foldHalves() {
                     foldedLayout(tableArea: halves.main, panelArea: halves.side)
                 } else {
@@ -41,6 +40,7 @@ struct GameScreen: View {
                 }
             }
         }
+        .scaledForBigScreens()
         .preferredColorScheme(.dark)
         .tint(settings.theme.accent)
         .sensoryFeedback(.impact(weight: .light), trigger: model.cardCount) { _, _ in settings.hapticsOn }

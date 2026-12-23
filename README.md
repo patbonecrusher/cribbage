@@ -1,6 +1,6 @@
 # Cribbage
 
-A native iPhone cribbage game ([*Muggins Cribbage* on the App Store](https://apps.apple.com/app/id6843870486)): play matches against a computer opponent with five levels, on a card table and
+A native cribbage game for iPhone and iPad ([*Muggins Cribbage* on the App Store](https://apps.apple.com/app/id6843870486)): play matches against a computer opponent with five levels, on a card table and
 pegboard that work in portrait and landscape. Built the same way as its sibling, Backgammon.
 
 No ads, no in-app purchases, no account, no tracking and no network access.
@@ -44,7 +44,7 @@ Run `App/generate.sh` again after adding or removing source files.
 | Path | Purpose |
 | --- | --- |
 | `Sources/CribbageCore/` | Platform-neutral core: cards, scoring, the match and the bot |
-| `App/` | The iPhone app: `project.yml`, `Sources/` (game model, table and pegboard views, screens), assets |
+| `App/` | The app: `project.yml`, `Sources/` (game model, table and pegboard views, screens), assets |
 | `Tests/CribbageCoreTests/` | Unit tests (`swift test`) |
 | `App/UITests/` | A UI test that lays away, plays a hand out and sits through the show |
 | `Tools/MakeIcon` | Draws the app icon: `swift run MakeIcon App/Assets.xcassets/AppIcon.appiconset/AppIcon.png` |

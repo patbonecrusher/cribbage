@@ -30,6 +30,8 @@ Tools/screenshots.sh          # builds for the simulator and writes Marketing/sc
 It launches the prepared positions (`-demo discard` and so on) on an iPhone Pro Max simulator, which gives the
 6.9-inch size App Store Connect asks for. `Tools/screenshots.sh --duo` does the same on the outside of a folded
 iPhone Duo, writing `Marketing/duo-*.png`; upload them with `Tools/asc.py screenshots --duo`.
+`Tools/screenshots.sh --ipad` takes the 13-inch iPad set, `Marketing/ipad-*.png`, uploaded with
+`Tools/asc.py screenshots --ipad`. An update to an app already on sale starts with `Tools/asc.py version 1.2`.
 
 ## Folding iPhone
 

@@ -57,6 +57,8 @@ struct SettingsScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+        // A full page on an iPad, where the default sheet is a small box in the middle of the screen.
+        .presentationSizing(.page)
         .preferredColorScheme(.dark)
     }
 }

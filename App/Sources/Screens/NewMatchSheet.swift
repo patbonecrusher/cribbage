@@ -66,6 +66,8 @@ struct NewMatchSheet: View {
                 }
             }
         }
+        // A full page on an iPad, where the default sheet is a small box in the middle of the screen.
+        .presentationSizing(.page)
         .preferredColorScheme(.dark)
     }
 }

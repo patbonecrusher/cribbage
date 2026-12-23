@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Archive the iPhone app and upload it to App Store Connect.
+# Archive the app and upload it to App Store Connect.
 #
 #   Tools/release.sh              archive, export, upload
 #   Tools/release.sh --no-upload  stop after exporting build/Cribbage.ipa
