@@ -32,7 +32,7 @@ struct GameScreen: View {
                 } else {
                     // Beside the table when the screen is clearly wider than tall; otherwise above and below it.
                     if proxy.size.width > proxy.size.height * 1.2 && proxy.size.width >= 600 {
-                        besideLayout(proxy.size)
+                        besideLayout(proxy.size, leadingInset: proxy.safeAreaInsets.leading)
                     } else {
                         stackedLayout(proxy.size)
                     }
@@ -104,13 +104,21 @@ struct GameScreen: View {
         .padding(.bottom, 2)
     }
 
-    private func besideLayout(_ size: CGSize) -> some View {
-        HStack(spacing: 12) {
+    private func besideLayout(_ size: CGSize, leadingInset: CGFloat) -> some View {
+        // On an iPhone the band beside the sensor housing is kept clear, which leaves a wide empty margin. The scores
+        // sit above and below the housing, so the column moves out into the band and the table gets the room. The
+        // margin that is left keeps the badges inside the screen's rounded corners.
+        let reclaimed = leadingInset > 30
+        return HStack(spacing: 12) {
             VStack(spacing: 10) {
                 PlayerBadge(model: model, side: GameModel.computer, stacked: true)
                 Spacer(minLength: 0)
-                matchLabel.font(.caption).foregroundStyle(.secondary)
-                controls.font(.footnote).lineLimit(2).multilineTextAlignment(.center)
+                // The middle of the column is level with the housing, so the writing there stays out from under it.
+                Group {
+                    matchLabel.font(.caption).foregroundStyle(.secondary)
+                    controls.font(.footnote).lineLimit(2).multilineTextAlignment(.center)
+                }
+                .padding(.leading, reclaimed ? max(leadingInset - 24, 0) : 0)
                 Spacer(minLength: 0)
                 PlayerBadge(model: model, side: GameModel.player, stacked: true)
             }
@@ -126,10 +134,11 @@ struct GameScreen: View {
             .frame(width: 44)
         }
         .padding(.horizontal, 8)
+        .padding(.leading, reclaimed ? 16 : 0)
         // The same margin above and below: the table runs down past the home indicator's strip, which would
         // otherwise leave a wider gap at the bottom than at the top.
         .padding(.vertical, 10)
-        .ignoresSafeArea(.container, edges: [.bottom, .trailing])
+        .ignoresSafeArea(.container, edges: reclaimed ? [.bottom, .trailing, .leading] : [.bottom, .trailing])
     }
 
     /// Half open on a folding iPhone: the board and the table on one half, everything else on the other.
